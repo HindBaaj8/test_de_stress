@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test de stress</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .question {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    button {
+      background: #2b6cff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>🧠 Test de stress</h2>
+
+  <form id="form">
+
+    <!-- 10 QUESTIONS -->
+    <div class="question">
+      1. Vous vous sentez stressé(e) facilement ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      2. Vous avez du mal à vous détendre ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      3. Vous vous inquiétez trop ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      4. Vous dormez mal à cause des pensées ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      5. Vous vous sentez dépassé(e) ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      6. Vous perdez la concentration facilement ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      7. Vous avez des tensions physiques ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      8. Vous vous sentez fatigué(e) sans raison ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      9. Vous évitez certaines situations par stress ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <div class="question">
+      10. Vous vous sentez sous pression ?
+      <select required>
+        <option value="0">Jamais</option>
+        <option value="1">Rarement</option>
+        <option value="2">Parfois</option>
+        <option value="3">Souvent</option>
+        <option value="4">Toujours</option>
+      </select>
+    </div>
+
+    <button type="button" onclick="calculer()">Envoyer</button>
+
+  </form>
+
+  <div id="result" class="result"></div>
+
+</div>
+
+<script>
+function calculer() {
+
+  const selects = document.querySelectorAll("select");
+  let score = 0;
+
+  for (let s of selects) {
+    if (s.value === "") return;
+    score += parseInt(s.value);
+  }
+
+  let niveau = "";
+  let couleur = "";
+
+  if (score <= 13) {
+    niveau = "Stress faible";
+    couleur = "#d4edda";
+  } else if (score <= 26) {
+    niveau = "Stress modéré";
+    couleur = "#fff3cd";
+  } else {
+    niveau = "Stress élevé";
+    couleur = "#f8d7da";
+  }
+
+  document.getElementById("result").style.background = couleur;
+  document.getElementById("result").innerHTML =
+    "Score: " + score + " / 40<br>Niveau: " + niveau;
+}
+</script>
+
+</body>
+</html>
